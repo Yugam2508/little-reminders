@@ -321,14 +321,28 @@ label.btn{display:inline-flex;align-items:center;justify-content:center}
 @keyframes twirl{0%{transform:scaleX(1)}22%{transform:scaleX(1.34) skewX(-7deg)}48%{transform:scaleX(.88) skewX(5deg)}72%{transform:scaleX(1.12) skewX(-2deg)}100%{transform:scaleX(1)}}
 @media (max-width:370px){.sk svg{width:72px;height:118px}.skirts{gap:4px 6px}}
 @media (prefers-reduced-motion: reduce){.sk.twirl .t{animation:none}}
-#gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#F3EADD;padding:20px;transition:opacity .6s}
+#gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;overflow:hidden;transition:opacity .7s;
+ background:radial-gradient(circle at 15% 20%,#F9D9CF 0,transparent 38%),radial-gradient(circle at 88% 78%,#F6DFA6 0,transparent 42%),radial-gradient(circle at 80% 12%,#DCE8EE 0,transparent 30%),#F6ECDF}
 #gate.go{opacity:0;pointer-events:none}
-.gcard{max-width:340px;width:100%;text-align:center;color:#4A2F26;font:500 16px/1.5 'DM Sans',sans-serif}
-.gcard h1{font:600 34px/1.1 Fraunces,serif;margin:0}.gcard .gsub{font:700 22px Caveat,cursive;margin:2px 0 22px;color:#C46F4A}
-.gcd{font:600 28px Fraunces,serif;margin:8px 0 0}.gq{display:block;font-weight:700;margin:4px 0 12px}
-#gAsk input{width:100%;box-sizing:border-box;font:500 17px 'DM Sans',sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #4A2F2633;background:#FFFCF6;margin-bottom:12px;color:#4A2F26}
+.gbunt{position:absolute;top:0;left:0;width:100%;height:58px}
+.gconf span{position:absolute;top:-24px;opacity:.85;animation:gfall linear infinite}
+@keyframes gfall{to{transform:translateY(110vh) rotate(620deg)}}
+#gate.burst .gconf span{animation-duration:1.6s!important}
+.gbal{position:absolute;width:58px;animation:gbob 3.6s ease-in-out infinite alternate}.gbal svg{width:100%;height:auto;display:block}
+.gb1{left:5%;top:18%}.gb2{right:6%;top:12%;width:50px;animation-delay:-1.4s}.gb3{right:12%;bottom:8%;width:46px;animation-delay:-2.2s}
+@keyframes gbob{to{transform:translateY(-16px) rotate(4deg)}}
+.gcard{position:relative;max-width:330px;width:100%;text-align:center;color:#4A2F26;background:#FFFCF6;border-radius:6px;padding:18px 20px 22px;box-shadow:0 14px 34px #4A2F2624;transform:rotate(-1.2deg);font:500 16px/1.5 'DM Sans',sans-serif}
+.gcard::before,.gcard::after{content:"";position:absolute;top:-10px;width:70px;height:22px;background:#EBC46E99;transform:rotate(-6deg)}.gcard::before{left:18px}.gcard::after{right:18px;transform:rotate(7deg);background:#E7ADA599}
+.gcake{width:132px;height:auto;display:block;margin:2px auto 0}.gcake .fl{transform-origin:50% 100%;animation:gfl .5s ease-in-out infinite alternate}.gcake .f2{animation-delay:-.25s}
+@keyframes gfl{to{transform:scale(.85,1.12) skewX(4deg)}}
+#gT{font:700 44px/1 Caveat,cursive;color:#C46F4A;margin:4px 0 8px;cursor:default;-webkit-user-select:none;user-select:none}
+.gnote{font:600 23px/1.2 Caveat,cursive;margin:0 0 14px}
+.gcd{display:flex;gap:10px;justify-content:center}.gcd span{background:#F3E6D3;border-radius:12px;padding:8px 0 6px;width:72px}
+.gcd b{display:block;font:600 30px/1.1 Fraunces,serif}.gcd i{font:700 11px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal;opacity:.7}
+.gq{display:block;font-weight:700;margin:2px 0 12px}
+#gAsk input{width:100%;box-sizing:border-box;font:500 17px 'DM Sans',sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #4A2F2633;background:#fff;margin-bottom:12px;color:#4A2F26}
 .gerr{min-height:1.4em;margin:10px 0 0;color:#B8483A}
-.g22{font:700 30px Caveat,cursive;color:#C46F4A;margin:0 0 8px}
+@media (prefers-reduced-motion: reduce){.gconf,.gbal{animation:none}.gconf{display:none}.gcake .fl{animation:none}}
 </style>
 </head>
 <body>
@@ -356,26 +370,36 @@ label.btn{display:inline-flex;align-items:center;justify-content:center}
 <div id="intro" role="dialog" aria-label="Introduction"><div class="introIn" id="introIn"></div></div>
 
 
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="gcard">
- <h1 id="gT">Little reminders</h1><p class="gsub">for Mannyaa</p>
- <div id="gWait"><p class="g22">Happy 22, Mannyaa!</p><p>This one opens at midnight on your birthday, India time.</p><p class="gcd" id="gCd"></p></div>
- <form id="gAsk" hidden><p>One question, so I know it’s you.</p><label for="gIn" class="gq">What goes on your finger for good luck?</label>
-  <input id="gIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer"><button class="btn" type="submit">Open</button><p class="gerr" id="gErr" aria-live="polite"></p></form>
-</div></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gT">
+ <svg class="gbunt" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q200 64 400 6" stroke="#8C6A55" stroke-width="1.5" fill="none"/><path d="M6 9.5 l13 30 l13 -30z" fill="#E2B04A"/><path d="M36 16.3 l13 30 l13 -30z" fill="#E7ADA5"/><path d="M66 21.9 l13 30 l13 -30z" fill="#9DB08E"/><path d="M96 26.4 l13 30 l13 -30z" fill="#9FB6C4"/><path d="M126 29.8 l13 30 l13 -30z" fill="#C46F4A"/><path d="M156 32.0 l13 30 l13 -30z" fill="#EBC46E"/><path d="M186 33.1 l13 30 l13 -30z" fill="#E2B04A"/><path d="M216 33.0 l13 30 l13 -30z" fill="#E7ADA5"/><path d="M246 31.9 l13 30 l13 -30z" fill="#9DB08E"/><path d="M276 29.6 l13 30 l13 -30z" fill="#9FB6C4"/><path d="M306 26.1 l13 30 l13 -30z" fill="#C46F4A"/><path d="M336 21.5 l13 30 l13 -30z" fill="#EBC46E"/><path d="M366 15.8 l13 30 l13 -30z" fill="#E2B04A"/></svg>
+ <div class="gconf" aria-hidden="true"><span style="left:94.0%;background:#E7ADA5;animation-duration:8.5s;animation-delay:-8.0s;width:9px;height:10px;border-radius:2px"></span><span style="left:73.0%;background:#9DB08E;animation-duration:11.8s;animation-delay:-1.0s;width:8px;height:10px;border-radius:50%"></span><span style="left:95.7%;background:#E7ADA5;animation-duration:12.6s;animation-delay:-8.9s;width:9px;height:14px;border-radius:2px"></span><span style="left:57.4%;background:#E2B04A;animation-duration:10.5s;animation-delay:-4.0s;width:7px;height:10px;border-radius:2px"></span><span style="left:58.0%;background:#EBC46E;animation-duration:11.6s;animation-delay:-12.5s;width:6px;height:14px;border-radius:50%"></span><span style="left:60.8%;background:#9DB08E;animation-duration:8.1s;animation-delay:-5.1s;width:7px;height:12px;border-radius:50%"></span><span style="left:66.1%;background:#E7ADA5;animation-duration:9.6s;animation-delay:-4.5s;width:6px;height:12px;border-radius:50%"></span><span style="left:50.6%;background:#C46F4A;animation-duration:12.3s;animation-delay:-5.2s;width:7px;height:12px;border-radius:50%"></span><span style="left:40.1%;background:#E2B04A;animation-duration:8.8s;animation-delay:-7.7s;width:9px;height:14px;border-radius:50%"></span><span style="left:10.5%;background:#9FB6C4;animation-duration:9.1s;animation-delay:-5.6s;width:9px;height:10px;border-radius:2px"></span><span style="left:51.2%;background:#9FB6C4;animation-duration:7.0s;animation-delay:-6.0s;width:7px;height:10px;border-radius:2px"></span><span style="left:54.5%;background:#9DB08E;animation-duration:8.1s;animation-delay:-11.8s;width:7px;height:12px;border-radius:2px"></span><span style="left:8.0%;background:#E7ADA5;animation-duration:11.8s;animation-delay:-8.4s;width:7px;height:14px;border-radius:2px"></span><span style="left:7.0%;background:#9FB6C4;animation-duration:7.7s;animation-delay:-1.9s;width:9px;height:10px;border-radius:2px"></span><span style="left:49.9%;background:#C46F4A;animation-duration:7.8s;animation-delay:-3.7s;width:9px;height:12px;border-radius:2px"></span><span style="left:63.8%;background:#9DB08E;animation-duration:12.7s;animation-delay:-1.4s;width:8px;height:10px;border-radius:2px"></span><span style="left:19.9%;background:#9DB08E;animation-duration:10.8s;animation-delay:-4.4s;width:7px;height:14px;border-radius:50%"></span><span style="left:69.2%;background:#E7ADA5;animation-duration:7.3s;animation-delay:-12.6s;width:8px;height:14px;border-radius:2px"></span><span style="left:97.3%;background:#C46F4A;animation-duration:8.5s;animation-delay:-11.3s;width:7px;height:10px;border-radius:50%"></span><span style="left:74.2%;background:#C46F4A;animation-duration:9.8s;animation-delay:-2.7s;width:8px;height:10px;border-radius:2px"></span><span style="left:5.7%;background:#9FB6C4;animation-duration:12.0s;animation-delay:-8.1s;width:7px;height:10px;border-radius:50%"></span><span style="left:63.0%;background:#E2B04A;animation-duration:11.5s;animation-delay:-9.3s;width:9px;height:12px;border-radius:2px"></span><span style="left:87.4%;background:#E2B04A;animation-duration:8.6s;animation-delay:-0.8s;width:7px;height:10px;border-radius:50%"></span><span style="left:7.5%;background:#9FB6C4;animation-duration:8.0s;animation-delay:-3.6s;width:9px;height:14px;border-radius:2px"></span><span style="left:28.6%;background:#E2B04A;animation-duration:8.3s;animation-delay:-10.6s;width:9px;height:14px;border-radius:2px"></span><span style="left:44.5%;background:#9FB6C4;animation-duration:7.8s;animation-delay:-4.4s;width:6px;height:14px;border-radius:50%"></span></div>
+ <div class="gbal gb1"><svg viewBox="0 0 60 130" aria-hidden="true"><path d="M30 76 q-6 18 4 30 q8 12 -2 24" stroke="#8C6A55" stroke-width="1.4" fill="none"/><ellipse cx="30" cy="38" rx="26" ry="32" fill="#E7ADA5"/><ellipse cx="21" cy="26" rx="6" ry="10" fill="#fff" opacity=".35"/><path d="M26 69 L34 69 L30 76 Z" fill="#C98179"/></svg></div><div class="gbal gb2"><svg viewBox="0 0 60 130" aria-hidden="true"><path d="M30 76 q-6 18 4 30 q8 12 -2 24" stroke="#8C6A55" stroke-width="1.4" fill="none"/><ellipse cx="30" cy="38" rx="26" ry="32" fill="#EBC46E"/><ellipse cx="21" cy="26" rx="6" ry="10" fill="#fff" opacity=".35"/><path d="M26 69 L34 69 L30 76 Z" fill="#C98F2E"/></svg></div><div class="gbal gb3"><svg viewBox="0 0 60 130" aria-hidden="true"><path d="M30 76 q-6 18 4 30 q8 12 -2 24" stroke="#8C6A55" stroke-width="1.4" fill="none"/><ellipse cx="30" cy="38" rx="26" ry="32" fill="#9FB6C4"/><ellipse cx="21" cy="26" rx="6" ry="10" fill="#fff" opacity=".35"/><path d="M26 69 L34 69 L30 76 Z" fill="#6F86A0"/></svg></div>
+ <div class="gcard"><svg class="gcake" viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="112" rx="66" ry="7" fill="#E9DCC8"/>
+<rect x="28" y="66" width="104" height="44" rx="8" fill="#E7ADA5"/><rect x="40" y="38" width="80" height="32" rx="7" fill="#FBF6EE"/>
+<path d="M40 46 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 V38 H40Z" fill="#EBC46E"/>
+<path d="M28 76 q9 11 17 0 q9 11 17 0 q9 11 17 0 q9 11 17 0 q9 11 18 0 q9 11 18 0 V66 H28Z" fill="#FBF6EE"/>
+<circle cx="50" cy="94" r="3" fill="#FBF6EE"/><circle cx="80" cy="98" r="3" fill="#FBF6EE"/><circle cx="110" cy="94" r="3" fill="#FBF6EE"/>
+<text x="67" y="37" font-family="Caveat,cursive" font-weight="700" font-size="30" fill="#9DB08E" text-anchor="middle">2</text><text x="93" y="37" font-family="Caveat,cursive" font-weight="700" font-size="30" fill="#9FB6C4" text-anchor="middle">2</text>
+<path class="fl" d="M67 4 q6 7 0 12 q-6 -5 0 -12z" fill="#F2A23A"/><path class="fl f2" d="M93 4 q6 7 0 12 q-6 -5 0 -12z" fill="#F2A23A"/></svg>
+  <h1 id="gT">Happy 22, Mannyaa!</h1>
+  <div id="gWait"><p class="gnote">Not yet though. Your room opens at midnight, India time.</p>
+   <div class="gcd"><span><b id="cH">00</b><i>hrs</i></span><span><b id="cM">00</b><i>min</i></span><span><b id="cS">00</b><i>sec</i></span></div></div>
+  <form id="gAsk" hidden><p class="gnote">It’s time! One question first, so I know it’s you.</p><label for="gIn" class="gq">What goes on your finger for good luck?</label>
+   <input id="gIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer"><button class="btn" type="submit">Let me in</button><p class="gerr" id="gErr" aria-live="polite"></p></form>
+ </div></div>
 <script>
 /* ---- birthday lock ---- */
 (function(){const OPEN=Date.UTC(2026,11,14,18,30),K='little-reminders-key',g=document.getElementById('gate');if(!g)return;
  const ok=()=>{try{return localStorage.getItem(K)==='1'}catch(e){return false}};
- const done=()=>{g.classList.add('go');setTimeout(()=>g.remove(),700)};
  if(ok()){g.remove();return}
- const wait=document.getElementById('gWait'),ask=document.getElementById('gAsk'),cd=document.getElementById('gCd');let taps=0,early=false;
+ const wait=document.getElementById('gWait'),ask=document.getElementById('gAsk'),$i=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');let taps=0,early=false;
  const tick=()=>{const ms=OPEN-Date.now();if(ms<=0||early){wait.hidden=true;ask.hidden=false;return true}
-  const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);cd.textContent=(h?h+'h ':'')+String(m).padStart(h?2:1,'0')+'m '+String(s).padStart(2,'0')+'s';return false};
+  $i('cH').textContent=p2(Math.floor(ms/36e5));$i('cM').textContent=p2(Math.floor(ms%36e5/6e4));$i('cS').textContent=p2(Math.floor(ms%6e4/1e3));return false};
  if(!tick()){const iv=setInterval(()=>{if(tick())clearInterval(iv)},1000)}
- document.getElementById('gT').addEventListener('click',()=>{if(++taps>=7){early=true;tick()}});
- ask.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gIn').value.toLowerCase().replace(/[^a-z]/g,'');
-  if(/^(a)?(bandaid|bandaids|plaster|plasters|bandage|bandages|handsaplast|hansaplast)$/.test(v)){try{localStorage.setItem(K,'1')}catch(e){}done()}
-  else document.getElementById('gErr').textContent='Hmm, not quite. Try again.'});
+ $i('gT').addEventListener('click',()=>{if(++taps>=7){early=true;tick()}});
+ ask.addEventListener('submit',e=>{e.preventDefault();const v=$i('gIn').value.toLowerCase().replace(/[^a-z]/g,'');
+  if(/^(a)?(bandaid|bandaids|plaster|plasters|bandage|bandages|handsaplast|hansaplast)$/.test(v)){try{localStorage.setItem(K,'1')}catch(e){}g.classList.add('burst');setTimeout(()=>{g.classList.add('go');setTimeout(()=>g.remove(),800)},1100)}
+  else $i('gErr').textContent='Hmm, not quite. Try again.'});
 })();
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>

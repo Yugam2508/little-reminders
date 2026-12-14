@@ -380,7 +380,7 @@ label.btn{display:inline-flex;align-items:center;justify-content:center}
 <path d="M28 76 q9 11 17 0 q9 11 17 0 q9 11 17 0 q9 11 17 0 q9 11 18 0 q9 11 18 0 V66 H28Z" fill="#FBF6EE"/>
 <circle cx="50" cy="94" r="3" fill="#FBF6EE"/><circle cx="80" cy="98" r="3" fill="#FBF6EE"/><circle cx="110" cy="94" r="3" fill="#FBF6EE"/>
 <text x="67" y="37" font-family="Caveat,cursive" font-weight="700" font-size="30" fill="#9DB08E" text-anchor="middle">2</text><text x="93" y="37" font-family="Caveat,cursive" font-weight="700" font-size="30" fill="#9FB6C4" text-anchor="middle">2</text>
-<path class="fl" d="M67 4 q6 7 0 12 q-6 -5 0 -12z" fill="#F2A23A"/><path class="fl f2" d="M93 4 q6 7 0 12 q-6 -5 0 -12z" fill="#F2A23A"/></svg>
+<path class="fl" d="M67 5 q7 9 0 16 q-7 -7 0 -16z" fill="#F2A23A"/><path class="fl f2" d="M93 5 q7 9 0 16 q-7 -7 0 -16z" fill="#F2A23A"/></svg>
   <h1 id="gT">Happy 22, Mannyaa!</h1>
   <div id="gWait"><p class="gnote">Not yet though. Your room opens at midnight, India time.</p>
    <div class="gcd"><span><b id="cH">00</b><i>hrs</i></span><span><b id="cM">00</b><i>min</i></span><span><b id="cS">00</b><i>sec</i></span></div></div>
@@ -389,10 +389,11 @@ label.btn{display:inline-flex;align-items:center;justify-content:center}
  </div></div>
 <script>
 /* ---- birthday lock ---- */
-(function(){const OPEN=Date.UTC(2026,11,14,18,30),K='little-reminders-key',g=document.getElementById('gate');if(!g)return;
+(function(){const OPEN=Date.UTC(2026,11,14,18,30),K='little-reminders-key',g=document.getElementById('gate'),q=location.search;if(!g)return;
+ if(/fresh/.test(q)){try{localStorage.removeItem(K);localStorage.removeItem('little-reminders-v5')}catch(e){}}
  const ok=()=>{try{return localStorage.getItem(K)==='1'}catch(e){return false}};
  if(ok()){g.remove();return}
- const wait=document.getElementById('gWait'),ask=document.getElementById('gAsk'),$i=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');let taps=0,early=false;
+ const wait=document.getElementById('gWait'),ask=document.getElementById('gAsk'),$i=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');let taps=0,early=/peek/.test(q);
  const tick=()=>{const ms=OPEN-Date.now();if(ms<=0||early){wait.hidden=true;ask.hidden=false;return true}
   $i('cH').textContent=p2(Math.floor(ms/36e5));$i('cM').textContent=p2(Math.floor(ms%36e5/6e4));$i('cS').textContent=p2(Math.floor(ms%6e4/1e3));return false};
  if(!tick()){const iv=setInterval(()=>{if(tick())clearInterval(iv)},1000)}
